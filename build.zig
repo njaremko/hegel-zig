@@ -27,14 +27,14 @@ pub fn build(b: *std.Build) void {
         hegel_rust_path_rel
     else
         b.pathJoin(&.{
-            b.root.toString(b.graph.arena) catch @panic("OOM"),
+            b.package.root.toString(b.graph.arena) catch @panic("OOM"),
             hegel_rust_path_rel,
         });
 
     const hegel_rust_step = b.step("hegel-rust", "Prepare the hegel-rust static C library");
     const hegel_lib = if (supplied_library) |path|
         if (std.fs.path.isAbsolute(path)) path else b.pathJoin(&.{
-            b.root.toString(b.graph.arena) catch @panic("OOM"),
+            b.package.root.toString(b.graph.arena) catch @panic("OOM"),
             path,
         })
     else library: {

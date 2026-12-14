@@ -513,6 +513,7 @@ test "CBOR encoder enforces aggregate output cap before allocation" {
     var bytes: std.ArrayList(u8) = .{
         .items = @as([*]u8, @ptrCast(&backing))[0..encoded_output_size_max],
         .capacity = encoded_output_size_max,
+        .pointer_stability = .{},
     };
     var enc = Encoder.init(allocator, &bytes);
     try std.testing.expectError(Error.UnsupportedCbor, enc.nil());
@@ -599,6 +600,7 @@ test "CBOR render rejects aggregate output cap without mutation" {
     var out: std.ArrayList(u8) = .{
         .items = @as([*]u8, @ptrCast(&backing))[0..render_output_size_max],
         .capacity = render_output_size_max,
+        .pointer_stability = .{},
     };
     try std.testing.expectError(Error.UnsupportedCbor, appendJson(allocator, &out, .null));
     try std.testing.expectEqual(@as(usize, render_output_size_max), out.items.len);
@@ -652,6 +654,7 @@ test "CBOR render rolls back cap-crossing partial writes" {
     var out: std.ArrayList(u8) = .{
         .items = storage[0 .. render_output_size_max - 1],
         .capacity = render_output_size_max,
+        .pointer_stability = .{},
     };
     const original_len = out.items.len;
     const original_last = out.items[original_len - 1];
